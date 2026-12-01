@@ -103,6 +103,8 @@ data class GameUi(
     val locked: Set<Int> = emptySet(),
     val answering: Int? = null,
     val replayUsed: Boolean = false,
+    /** Indice 50/50 utilisé pendant la manche : deux mauvaises propositions retirées, points divisés par deux. */
+    val hintUsed: Boolean = false,
     val countdown: Int = 3,
     val progress: Float = 0f,
     val outcome: Outcome? = null,

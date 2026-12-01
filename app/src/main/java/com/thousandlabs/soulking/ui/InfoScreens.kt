@@ -226,6 +226,7 @@ fun AboutScreen(vm: GameViewModel) {
                 "9 nouveaux thèmes : Mix total, Pop internationale, Viraux TikTok, Années 2000, Années 2010, Latino et reggaeton, K-pop, Chansons Disney, Jeux vidéo",
                 "Mix total : un peu de tout (rap, pop, R&B, classiques, latino…), avec un échantillon d'artistes différent à chaque partie",
                 "Préparation plus rapide des thèmes qui comptent beaucoup d'artistes",
+                "Indice 50/50 quand l'extrait est fini (4 propositions) : deux mauvaises réponses disparaissent, la bonne rapporte moitié moins",
             ))
 
             SectionTitle("Vos données")

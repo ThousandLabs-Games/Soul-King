@@ -31,6 +31,7 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.outlined.ArrowForward
 import androidx.compose.material.icons.outlined.Block
+import androidx.compose.material.icons.outlined.Lightbulb
 import androidx.compose.material.icons.outlined.Bolt
 import androidx.compose.material.icons.outlined.BookmarkAdd
 import androidx.compose.material.icons.outlined.BookmarkAdded
@@ -251,6 +252,10 @@ private fun Listening(g: GameUi, vm: GameViewModel) {
             Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                 if (!g.replayUsed) GhostButton("Réécouter (points ÷ 2)", Icons.Outlined.Replay, onClick = vm::replay)
                 GhostButton("Révéler", Icons.Outlined.Flag, onClick = vm::giveUp, color = Sk.TextDim)
+            }
+            if (!g.hintUsed && g.answerMode == AnswerMode.QCM && g.choices.size >= 3) {
+                Spacer(Modifier.height(8.dp))
+                GhostButton("Indice 50/50 (points ÷ 2)", Icons.Outlined.Lightbulb, onClick = vm::hint)
             }
         }
         if (showChoices) {

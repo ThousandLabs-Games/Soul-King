@@ -46,7 +46,7 @@ Chaque version est signée avec la clé de Soul King. Android refuse toute mise 
 - Compte à rebours, puis l'extrait démarre.
 - Le premier qui appuie sur sa zone répond. La musique se met en pause.
 - Mauvaise réponse : −50 points et le joueur est bloqué jusqu'à la manche suivante. Les autres peuvent encore tenter.
-- Extrait fini : les buzzers restent ouverts. « Réécouter » rejoue l'extrait, mais les points sont divisés par deux.
+- Extrait fini : les buzzers restent ouverts. « Réécouter » rejoue l'extrait, mais les points sont divisés par deux. « Indice 50/50 » retire deux mauvaises propositions, points divisés par deux aussi.
 
 ### 5. Les points
 - Bonne réponse : 100 points, plus jusqu'à 100 points de bonus selon la rapidité.
@@ -81,6 +81,7 @@ Nommez vos fichiers `One Piece Opening 25 - The Peak` : Soul King reconnaît l'a
 - 9 nouveaux thèmes : Mix total, Pop internationale, Viraux TikTok, Années 2000, Années 2010, Latino et reggaeton, K-pop, Chansons Disney, Jeux vidéo.
 - Mix total : un peu de tout, avec un échantillon d'artistes différent à chaque partie.
 - Préparation plus rapide des thèmes qui comptent beaucoup d'artistes.
+- Indice 50/50 quand l'extrait est fini (4 propositions) : deux mauvaises réponses disparaissent, la bonne rapporte moitié moins.
 
 ---
 

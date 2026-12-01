@@ -354,6 +354,7 @@ class GameViewModel(app: Application) : AndroidViewModel(app) {
                 locked = emptySet(),
                 answering = null,
                 replayUsed = false,
+                hintUsed = false,
                 countdown = 3,
                 progress = 0f,
                 outcome = null,
@@ -545,6 +546,7 @@ class GameViewModel(app: Application) : AndroidViewModel(app) {
         val ratio = time.toFloat() / (clipMs * 2f)
         var pts = 100 + (100 * (1f - ratio)).toInt().coerceIn(0, 100)
         if (g.replayUsed) pts /= 2
+        if (g.hintUsed) pts /= 2
         if (g.doubleRound) pts *= 2
         val players = g.players.mapIndexed { i, s ->
             if (i == p) {
@@ -603,6 +605,16 @@ class GameViewModel(app: Application) : AndroidViewModel(app) {
         player.play()
         _game.update { it.copy(stage = Stage.PLAYING, replayUsed = true, progress = 0f, flash = null) }
         startTicker()
+    }
+
+    /** Indice 50/50 (4 propositions) : retire deux mauvaises réponses ; la bonne réponse rapporte moitié moins. */
+    fun hint() {
+        val g = _game.value
+        if (g.hintUsed || g.answerMode != AnswerMode.QCM || g.choices.size < 3) return
+        if (g.stage != Stage.PLAYING && g.stage != Stage.CLIP_OVER) return
+        val wrong = g.choices.indices.filter { !g.choices[it].correct && it !in g.eliminated }
+        if (wrong.size < 2) return
+        _game.update { it.copy(eliminated = it.eliminated + wrong.shuffled().take(2), hintUsed = true, flash = "Indice 50/50 : points ÷ 2") }
     }
 
     fun giveUp() {
