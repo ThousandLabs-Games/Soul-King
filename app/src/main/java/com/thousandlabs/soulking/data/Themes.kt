@@ -3,6 +3,15 @@ package com.thousandlabs.soulking.data
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.outlined.TrendingUp
 import androidx.compose.material.icons.outlined.AutoAwesome
+import androidx.compose.material.icons.outlined.Celebration
+import androidx.compose.material.icons.outlined.Castle
+import androidx.compose.material.icons.outlined.History
+import androidx.compose.material.icons.outlined.LocalFireDepartment
+import androidx.compose.material.icons.outlined.MusicNote
+import androidx.compose.material.icons.outlined.Shuffle
+import androidx.compose.material.icons.outlined.SportsEsports
+import androidx.compose.material.icons.outlined.Star
+import androidx.compose.material.icons.outlined.Whatshot
 import androidx.compose.material.icons.outlined.GraphicEq
 import androidx.compose.material.icons.outlined.LiveTv
 import androidx.compose.material.icons.outlined.Mic
@@ -477,5 +486,98 @@ object Themes {
         ),
     )
 
-    val all: List<ThemeDef> = listOf(rapUs, drill, rnb, classics, worldHits, nowHits, animeOpenings, onePiece, cartoons, rapFr)
+    private val popUs = ThemeDef(
+        id = "pop",
+        title = "Pop internationale",
+        subtitle = "Taylor Swift, Billie Eilish, Dua Lipa, Ed Sheeran…",
+        icon = Icons.Outlined.Star,
+        artists = listOf(
+            "Taylor Swift", "Billie Eilish", "Dua Lipa", "Ed Sheeran", "Ariana Grande", "Olivia Rodrigo", "Harry Styles",
+            "Justin Bieber", "Doja Cat", "Sabrina Carpenter", "Lady Gaga", "Katy Perry", "Shawn Mendes", "Camila Cabello",
+            "Selena Gomez", "Miley Cyrus", "Imagine Dragons", "Coldplay", "Maroon 5", "Charlie Puth", "Sia", "Lizzo",
+            "Halsey", "Lewis Capaldi", "Benson Boone", "Chappell Roan", "Tate McRae", "Glass Animals", "OneRepublic",
+        ),
+    )
+
+    private val years2000 = ThemeDef(
+        id = "y2000",
+        title = "Années 2000",
+        subtitle = "Les tubes qui passaient partout quand on était petits",
+        icon = Icons.Outlined.History,
+        playlists = listOf("Hits 2000s", "Best of 2000s", "2000s Party", "Années 2000"),
+        artists = listOf("Akon", "Sean Paul", "50 Cent", "Eminem", "Rihanna", "Usher", "Black Eyed Peas", "Shakira", "Beyoncé", "Timbaland"),
+    )
+
+    private val years2010 = ThemeDef(
+        id = "y2010",
+        title = "Années 2010",
+        subtitle = "Gangnam Style, Uptown Funk, Despacito, See You Again…",
+        icon = Icons.Outlined.Celebration,
+        playlists = listOf("Hits 2010s", "Best of 2010s", "2010s Party", "Années 2010"),
+    )
+
+    private val tiktok = ThemeDef(
+        id = "tiktok",
+        title = "Viraux TikTok",
+        subtitle = "Les sons que tout le monde reconnaît en deux secondes",
+        icon = Icons.Outlined.Whatshot,
+        playlists = listOf("TikTok Viral", "TikTok Hits", "Viral Hits", "TikTok Songs"),
+    )
+
+    private val latino = ThemeDef(
+        id = "latino",
+        title = "Latino et reggaeton",
+        subtitle = "Bad Bunny, J Balvin, Karol G, Daddy Yankee…",
+        icon = Icons.Outlined.LocalFireDepartment,
+        artists = listOf(
+            "Bad Bunny", "J Balvin", "Karol G", "Daddy Yankee", "Ozuna", "Maluma", "Rauw Alejandro", "Anuel AA",
+            "Feid", "Peso Pluma", "Nicky Jam", "Myke Towers", "Rosalía", "Shakira", "Luis Fonsi", "Becky G",
+        ),
+    )
+
+    private val kpop = ThemeDef(
+        id = "kpop",
+        title = "K-pop",
+        subtitle = "BTS, BLACKPINK, Stray Kids, NewJeans…",
+        icon = Icons.Outlined.MusicNote,
+        artists = listOf(
+            "BTS", "BLACKPINK", "Stray Kids", "NewJeans", "TWICE", "SEVENTEEN", "aespa", "LE SSERAFIM", "IVE",
+            "Jungkook", "Jimin", "LISA", "JENNIE", "ROSÉ", "PSY", "EXO", "ITZY", "(G)I-DLE",
+        ),
+    )
+
+    private val disney = ThemeDef(
+        id = "disney",
+        title = "Chansons Disney",
+        subtitle = "La Reine des neiges, Le Roi lion, Vaiana, Encanto…",
+        icon = Icons.Outlined.Castle,
+        playlists = listOf("Disney Hits", "Disney Songs", "Chansons Disney", "Disney Classics"),
+    )
+
+    private val gaming = ThemeDef(
+        id = "gaming",
+        title = "Jeux vidéo",
+        subtitle = "Fortnite, Minecraft, Mario, Pokémon, GTA…",
+        icon = Icons.Outlined.SportsEsports,
+        playlists = listOf("Video Game Music", "Video Game Themes", "Gaming Soundtracks", "Fortnite"),
+    )
+
+    /** Tous les thèmes musicaux mélangés (sans les génériques) : un échantillon d'artistes à chaque partie. */
+    private val mix by lazy {
+        val sources = listOf(rapUs, drill, rnb, classics, worldHits, popUs, latino, kpop, rapFr)
+        ThemeDef(
+            id = "mix",
+            title = "Mix total",
+            subtitle = "Un peu de tout : rap, pop, R&B, classiques, latino…",
+            icon = Icons.Outlined.Shuffle,
+            artists = sources.flatMap { it.artists }.distinct(),
+            playlists = listOf("Global Top 50", "Hits 2010s", "TikTok Viral"),
+            curated = worldHits.curated,
+        )
+    }
+
+    val all: List<ThemeDef> by lazy {
+        listOf(mix, rapUs, drill, rnb, popUs, classics, worldHits, nowHits, tiktok, years2000, years2010, latino, kpop,
+            animeOpenings, onePiece, cartoons, disney, gaming, rapFr)
+    }
 }

@@ -119,7 +119,9 @@ object PoolBuilder {
     private suspend fun fromTheme(def: ThemeDef, needed: Int, progress: (String) -> Unit): List<Track> = coroutineScope {
         // grandes listes : on ne cherche qu'un échantillon, assez pour la partie et les remplaçants
         val curatedPick = def.curated.shuffled().take(needed * 2 + 12)
-        val total = def.artists.size + def.playlists.size + curatedPick.size
+        // très longues listes d'artistes (Mix total) : un échantillon différent à chaque partie, pour rester rapide et léger
+        val artistsPick = if (def.artists.size > 30) def.artists.shuffled().take(30) else def.artists
+        val total = artistsPick.size + def.playlists.size + curatedPick.size
         val done = AtomicInteger(0)
         progress("Préparation de la playlist…")
         fun tick() {
@@ -127,10 +129,10 @@ object PoolBuilder {
             progress("Préparation de la playlist… ${(n * 100 / total.coerceAtLeast(1))} %")
         }
         val gate = Semaphore(6)
-        val perArtist = if (def.artists.isEmpty()) 0
-        else ceil(needed * 2.5 / def.artists.size).toInt().coerceIn(4, 12)
+        val perArtist = if (artistsPick.isEmpty()) 0
+        else ceil(needed * 2.5 / artistsPick.size).toInt().coerceIn(4, 12)
 
-        val artistJobs = def.artists.map { name ->
+        val artistJobs = artistsPick.map { name ->
             async {
                 gate.withPermit {
                     val r = runCatching {

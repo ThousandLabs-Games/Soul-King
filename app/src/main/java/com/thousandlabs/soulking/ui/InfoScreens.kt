@@ -223,10 +223,9 @@ fun AboutScreen(vm: GameViewModel) {
 
             SectionTitle("Nouveautés de la version ${BuildConfig.VERSION_NAME}")
             ReleaseNotes(listOf(
-                "Ma musique : les noms importés depuis Tone Dial sont maintenant nettoyés eux aussi",
-                "Nettoyage élargi : « Musique officielle », « Clip officiel », « Official Music Video » même sans parenthèses, qualité (1080p, HD), texte après « | » ou « // », titres coupés par les sites",
-                "Artistes : « VEVO » et « - Topic » retirés des noms de chaînes",
-                "Dernière manche à points doubles et record personnel en solo",
+                "9 nouveaux thèmes : Mix total, Pop internationale, Viraux TikTok, Années 2000, Années 2010, Latino et reggaeton, K-pop, Chansons Disney, Jeux vidéo",
+                "Mix total : un peu de tout (rap, pop, R&B, classiques, latino…), avec un échantillon d'artistes différent à chaque partie",
+                "Préparation plus rapide des thèmes qui comptent beaucoup d'artistes",
             ))
 
             SectionTitle("Vos données")
